@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة عيد الفطر المبارك | محمود</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@500;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-secondary: #f9f295;
+            --bg-dark: #0f0c29;
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-gradient);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            margin: 0;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .kufi { font-family: 'Reem Kufi', sans-serif; }
+        .amiri { font-family: 'Amiri', serif; }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 40px;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            max-width: 550px;
+            width: 92%;
+            position: relative;
+            z-index: 10;
+            margin-top: 50px;
+        }
+
+        /* إطار الصورة الشخصية الدائري */
+        .profile-container {
+            width: 150px;
+            height: 150px;
+            margin: -110px auto 20px;
+            position: relative;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, #D4AF37, #f9f295, #D4AF37);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #0f0c29;
+            pointer-events: none;
+        }
+
+        .gold-glow {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
+        }
+
+        .lantern-container {
+            position: absolute;
+            top: -30px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            pointer-events: none;
+        }
+
+        .lantern-svg {
+            width: 40px;
+            filter: drop-shadow(0 0 10px var(--gold-primary));
+            animation: sway 4s ease-in-out infinite alternate;
+            transform-origin: top center;
+        }
+
+        @keyframes sway {
+            from { transform: rotate(-8deg); }
+            to { transform: rotate(8deg); }
+        }
+
+        .glow-btn {
+            background: linear-gradient(45deg, #D4AF37, #F9F295);
+            color: #1a1a2e;
+            padding: 1.2rem 3rem;
+            border-radius: 100px;
+            font-weight: 900;
+            font-size: 1.4rem;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .glow-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+        }
+
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+
+        /* تنسيق صورة الترحيب */
+        .welcome-profile {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 2rem;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(45deg, #D4AF37, #f9f295);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .welcome-profile img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #0f0c29;
+        }
+
+        #stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+        }
+
+        img {
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <!-- شاشة البداية المعدلة بصورتك -->
+    <div id="welcome-screen">
+        <div class="welcome-profile animate-pulse">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtqGxG-GwHpu3eKYW_s-2v0nqU8RgHzYsoevEHSshRPRUw7-BQRa4fBEMFl1ZxwkjSNbBOAro4-CllwYalqhueYHWhgqlMV__b-ijcR6D3dsr2AIXZQcqCsuPucyCpM0iPr1LlW5bDsY_oTUk1CDtTjj8mseVxGu2GbVgfkdJeg-G3vqeD2S-JvAjoYkfw/s1536/IMG-20260310-WA0002.jpg" alt="محمود">
+        </div>
+        <h2 class="kufi gold-glow text-4xl mb-8">عيد سعيد مع محمود</h2>
+        <button class="glow-btn" onclick="initApp()">افتح المعايدة ✨</button>
+    </div>
+
+    <canvas id="stars"></canvas>
+
+    <div class="main-card">
+        <div class="profile-container">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtqGxG-GwHpu3eKYW_s-2v0nqU8RgHzYsoevEHSshRPRUw7-BQRa4fBEMFl1ZxwkjSNbBOAro4-CllwYalqhueYHWhgqlMV__b-ijcR6D3dsr2AIXZQcqCsuPucyCpM0iPr1LlW5bDsY_oTUk1CDtTjj8mseVxGu2GbVgfkdJeg-G3vqeD2S-JvAjoYkfw/s1536/IMG-20260310-WA0002.jpg" 
+                 alt="محمود" 
+                 class="profile-img"
+                 draggable="false">
+        </div>
+
+        <div class="lantern-container">
+            <svg class="lantern-svg" viewBox="0 0 100 100"><path fill="#D4AF37" d="M50 10 L30 40 L70 40 Z M30 40 L30 80 L70 80 L70 40 Z M40 80 L50 95 L60 80 Z"/></svg>
+            <svg class="lantern-svg" style="animation-delay: -1s" viewBox="0 0 100 100"><path fill="#D4AF37" d="M50 10 L30 40 L70 40 Z M30 40 L30 80 L70 80 L70 40 Z M40 80 L50 95 L60 80 Z"/></svg>
+        </div>
+
+        <p class="amiri text-gold-primary text-xl mb-2 mt-4">بأسمى آيات التهاني والتبريكات</p>
+        
+        <h1 class="kufi text-5xl md:text-7xl font-black gold-glow mb-4">عيد فطر مبارك</h1>
+        
+        <div class="space-y-2 mb-8">
+            <p class="text-xl amiri italic opacity-90">يتقدم إليكم</p>
+            <p class="text-4xl font-bold tracking-widest text-white">محمـود</p>
+            <p class="text-xl amiri italic opacity-90">بأجمل التهاني بمناسبة حلول العيد</p>
+        </div>
+
+        <div class="p-6 bg-white/5 rounded-2xl border border-white/10 mb-6">
+            <p class="text-lg md:text-xl leading-relaxed amiri">
+                "أسأل الله أن يتقبل صيامكم وقيامكم، وأن يجعل أيامكم كلها أعياداً، 
+                وأن يعيده عليكم بالخير واليمن والبركات."
+            </p>
+        </div>
+
+        <div class="flex items-center justify-center space-x-4 space-x-reverse opacity-60">
+            <div class="h-px w-12 bg-gold-primary"></div>
+            <span class="kufi text-gold-primary text-sm">١٤٤٦ هـ - ٢٠٢٥ م</span>
+            <div class="h-px w-12 bg-gold-primary"></div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://a.top4top.io/m_3729r82m70.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        for(let i=0; i<150; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 1.5,
+                speed: Math.random() * 0.3
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'white';
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+                ctx.fill();
+                s.y += s.speed;
+                if(s.y > canvas.height) s.y = 0;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        function initApp() {
+            const audio = document.getElementById('bgMusic');
+            audio.play().catch(() => console.log("Audio failed to play"));
+
+            document.getElementById('welcome-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('welcome-screen').style.display = 'none';
+            }, 800);
+
+            const end = Date.now() + 3 * 1000;
+            const colors = ['#D4AF37', '#ffffff', '#f9f295'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.nodeName === 'IMG') e.preventDefault();
+        }, false);
+    </script>
+</body>
+</html>
+
